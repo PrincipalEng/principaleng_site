@@ -19,6 +19,26 @@ class ConfigTests(unittest.TestCase):
         self.assertIn("https://www.principaleng.eu/", (ROOT / "sitemap.xml").read_text(encoding="utf-8"))
         self.assertIn("ghcr.io/principaleng/principaleng-site", (ROOT / ".github/workflows/publish.yml").read_text(encoding="utf-8"))
 
+    def test_publish_only_runs_for_valid_release_tags(self):
+        workflow = (ROOT / ".github/workflows/publish.yml").read_text(encoding="utf-8")
+        self.assertIn("release:\n    types: [published]", workflow)
+        self.assertNotIn("workflow_dispatch:", workflow)
+        self.assertNotIn("  push:\n", workflow)
+        self.assertIn("github.event.release.tag_name", workflow)
+        self.assertIn("ref: ${{ github.event.release.tag_name }}", workflow)
+        self.assertIn("^v([0-9]+\\.[0-9]+\\.[0-9]+)$", workflow)
+
+    def test_publish_builds_amd64_and_arm64(self):
+        workflow = (ROOT / ".github/workflows/publish.yml").read_text(encoding="utf-8")
+        self.assertIn("docker/setup-qemu-action@v3", workflow)
+        self.assertIn("platforms: linux/amd64,linux/arm64", workflow)
+
+    def test_publish_uses_release_version_and_latest_tags(self):
+        workflow = (ROOT / ".github/workflows/publish.yml").read_text(encoding="utf-8")
+        self.assertIn("type=raw,value=${{ steps.release.outputs.version }}", workflow)
+        self.assertIn("type=raw,value=latest", workflow)
+        self.assertNotIn("type=sha", workflow)
+
     def test_styles_and_png_fallbacks(self):
         css = (ROOT / "styles.css").read_text(encoding="utf-8")
         for marker in (".contact-form", ".field-error", ".form-success", ".spinner"):
