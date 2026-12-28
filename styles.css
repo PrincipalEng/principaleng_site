@@ -69,6 +69,9 @@ html {
   scroll-padding-top: calc(var(--nav-h) + 16px);
   -webkit-text-size-adjust: 100%;
 }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
 body {
   margin: 0;
   font-family: var(--font-body);
@@ -578,6 +581,7 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
   .burger { display: inline-flex; }
   .nav-actions .btn { display: none; }
   .services-grid { grid-template-columns: 1fr; }
+  .process-grid { grid-template-columns: 1fr; }
   .exp-item { grid-template-columns: 1fr; gap: var(--s1); }
   .team-solo { grid-template-columns: 1fr; gap: var(--s2); }
 }

@@ -428,7 +428,7 @@ git diff --check
 
 Expected: all available commands pass. If Node.js is unavailable, record that limitation.
 
-- [x] **Step 2: Check the rendered site locally**
+- [ ] **Step 2: Check the rendered site locally**
 
 ```bash
 python3 -m http.server 8080 --directory /Users/javier/code/principaleng_site

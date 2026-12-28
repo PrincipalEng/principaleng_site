@@ -27,5 +27,18 @@ class I18nTests(unittest.TestCase):
         self.assertIn("Descargar CV", js)
         self.assertIn("Más de 25 años", js)
 
+    def test_panel_and_nav_labels_are_translatable(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        js = (ROOT / "app.js").read_text(encoding="utf-8")
+        for marker in ('data-i18n="panel.years"', 'data-i18n="panel.tbday"',
+                       'data-i18n="panel.regionsCount"', 'data-i18n-aria="nav.mainLabel"',
+                       'data-i18n-aria="nav.footerLabel"'):
+            self.assertIn(marker, html)
+        i18n = js.split("var I18N = {", 1)[1].split("var LANG_KEY", 1)[0]
+        en, es = i18n.split("es: {", 1)
+        for key in ("panel.years", "panel.tbday", "panel.regionsCount", "nav.mainLabel", "nav.footerLabel"):
+            self.assertIn('"%s"' % key, en)
+            self.assertIn('"%s"' % key, es)
+
 if __name__ == "__main__":
     unittest.main()

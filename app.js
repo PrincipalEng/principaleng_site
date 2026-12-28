@@ -12,6 +12,8 @@
       "nav.about": "About",
       "nav.contact": "Get in touch",
       "nav.cta": "Get in touch",
+      "nav.mainLabel": "Main navigation",
+      "nav.footerLabel": "Footer",
       "theme.toDark": "Switch to dark mode",
       "theme.toLight": "Switch to light mode",
       "social.linkedin": "LinkedIn profile",
@@ -28,6 +30,9 @@
       "hero.p3": "Technical leadership",
       "panel.aria": "Credentials: 25+ years of experience, 500 TB/day ingestion, and 90+ regions",
       "panel.week": "credentials",
+      "panel.years": "25+ years",
+      "panel.tbday": "500 TB/day",
+      "panel.regionsCount": "90+ regions",
       "panel.experience": "experience",
       "panel.ingestion": "ingestion",
       "panel.regions": "global reach",
@@ -105,6 +110,8 @@
       "nav.about": "Sobre mí",
       "nav.contact": "Contacto",
       "nav.cta": "Hablemos",
+      "nav.mainLabel": "Navegación principal",
+      "nav.footerLabel": "Pie de página",
       "theme.toDark": "Cambiar a modo oscuro",
       "theme.toLight": "Cambiar a modo claro",
       "social.linkedin": "Perfil de LinkedIn",
@@ -121,6 +128,9 @@
       "hero.p3": "Liderazgo técnico",
       "panel.aria": "Credenciales: más de 25 años de experiencia, ingesta de 500 TB/día y 90+ regiones",
       "panel.week": "credenciales",
+      "panel.years": "25+ años",
+      "panel.tbday": "500 TB/día",
+      "panel.regionsCount": "90+ regiones",
       "panel.experience": "experiencia",
       "panel.ingestion": "ingesta",
       "panel.regions": "alcance global",
@@ -279,6 +289,8 @@
     if (!window.matchMedia("(max-width: 767px)").matches) {
       navLinks.hidden = false;
       burger.setAttribute("aria-expanded", "false");
+      burger.setAttribute("data-i18n-aria", "menu.open");
+      burger.setAttribute("aria-label", t("menu.open"));
     } else if (burger.getAttribute("aria-expanded") === "false") {
       navLinks.hidden = true;
     }

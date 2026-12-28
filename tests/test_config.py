@@ -26,5 +26,21 @@ class ConfigTests(unittest.TestCase):
         for name in ("favicon-32.png", "apple-touch-icon.png", "icon-192.png", "icon-512.png"):
             self.assertEqual(b"\x89PNG\r\n\x1a\n", (ROOT / name).read_bytes()[:8], name)
 
+    def test_dockerfile_serves_the_cv(self):
+        dockerfile = (ROOT / "Dockerfile").read_text(encoding="utf-8")
+        copy_lines = [line for line in dockerfile.splitlines() if line.startswith("COPY ")]
+        self.assertTrue(
+            any("javier-arrieta-cv.pdf" in line and "/usr/share/nginx/html/" in line for line in copy_lines),
+            "Dockerfile must copy javier-arrieta-cv.pdf into /usr/share/nginx/html/",
+        )
+
+    def test_mobile_layout_and_reduced_motion(self):
+        css = (ROOT / "styles.css").read_text(encoding="utf-8")
+        self.assertIn("@media (max-width: 767px)", css)
+        mobile = css.split("@media (max-width: 767px)", 1)[1].split("@media", 1)[0]
+        self.assertIn(".process-grid { grid-template-columns: 1fr; }", mobile)
+        self.assertIn("@media (prefers-reduced-motion: reduce)", css)
+        self.assertIn("scroll-behavior: auto", css)
+
 if __name__ == "__main__":
     unittest.main()
