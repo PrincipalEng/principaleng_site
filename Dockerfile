@@ -1,5 +1,5 @@
 # Static marketing site served by unprivileged nginx (no root, binds :8080).
-# Same shape as the cluster's other static hosts (vert-sh, bentopdf).
+# Standalone marketing site; cluster deployment is a separate, explicitly approved operation.
 FROM nginxinc/nginx-unprivileged:1.29-alpine
 
 # Site files are the whole app; no build step.

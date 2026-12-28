@@ -1,5 +1,5 @@
 /* ============================================================
-   Techdelivery — Modern Minimal design system
+   Principal Engineering — Modern Minimal design system
    Tokens: palette, type scale, spacing (4/8 rhythm), motion
    ============================================================ */
 :root {
@@ -59,7 +59,6 @@ html[data-theme="dark"] {
 html[data-theme="dark"] .pill-ok     { color: oklch(76% 0.12 152); background: oklch(26% 0.05 152); border-color: oklch(35% 0.06 152); }
 html[data-theme="dark"] .pill-review { color: oklch(82% 0.10 85);  background: oklch(27% 0.05 85);  border-color: oklch(37% 0.06 85); }
 html[data-theme="dark"] .pill-merged { color: var(--accent); background: var(--accent-soft); border-color: oklch(40% 0.07 260); }
-html[data-theme="dark"] .form-success .ok-badge { background: oklch(27% 0.05 152); }
 html[data-theme="dark"] .hero-panel,
 html[data-theme="dark"] .hero-figure::after { box-shadow: 0 24px 48px -32px oklch(0% 0 0 / 0.6); }
 
@@ -394,7 +393,6 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
   display: flex; gap: 10px; align-items: baseline;
   font-size: 14.5px; color: var(--fg);
 }
-.service-list svg { width: 15px; height: 15px; color: var(--accent); flex: none; transform: translateY(2px); }
 
 /* ============ Process ============ */
 .process { background: var(--surface); border-block: 1px solid var(--border); }
@@ -517,88 +515,22 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 .team-solo-link:hover { color: var(--accent-strong); }
 
 /* ============ Contact ============ */
-.contact-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  gap: var(--s5);
-  align-items: start;
-}
-.contact-info h2 { font-size: clamp(1.6rem, 3vw, 2.25rem); letter-spacing: -0.02em; }
-.contact-info > p { color: var(--muted); margin-top: var(--s2); max-width: 40ch; }
-.contact-lines { margin-top: var(--s4); display: grid; gap: var(--s2); }
-.contact-line { display: flex; gap: 12px; align-items: center; font-size: 15px; }
-.contact-line svg { width: 18px; height: 18px; color: var(--muted); flex: none; }
-.contact-line a { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
-
-.contact-form {
+.contact-card {
+  max-width: 680px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: var(--s4);
 }
-.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); }
-.field { display: block; margin-bottom: var(--s3); }
-.field-label {
-  display: block;
-  font-size: 14px; font-weight: 550;
-  margin-bottom: 6px;
-}
-.field-label .req { color: var(--danger); margin-left: 2px; }
-.field input, .field select, .field textarea {
-  width: 100%;
-  font: inherit; font-size: 15.5px;
-  color: var(--fg);
-  background: var(--bg);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-sm);
-  padding: 10px 12px;
-  min-height: 44px;
-  transition: border-color var(--t-fast) var(--ease-out);
-}
-.field textarea { min-height: 120px; resize: vertical; }
-.field input:focus, .field select:focus, .field textarea:focus {
-  outline: none;
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-soft);
-}
-.field input[aria-invalid="true"], .field textarea[aria-invalid="true"] {
-  border-color: var(--danger);
-}
-.field-error {
-  display: none;
-  color: var(--danger);
-  font-size: 13.5px;
-  margin-top: 6px;
-}
-.field-error.show { display: block; }
-.form-foot { display: flex; align-items: center; gap: var(--s2); }
-.form-note { font-size: 13px; color: var(--muted); }
-
-.form-success {
-  display: flex; gap: var(--s2); align-items: flex-start;
-  padding: var(--s2) 0;
-}
-.form-success .ok-badge {
-  flex: none;
-  width: 40px; height: 40px;
-  border-radius: 50%;
-  background: oklch(95% 0.05 152);
-  color: var(--success);
-  display: flex; align-items: center; justify-content: center;
-}
-.form-success .ok-badge svg { width: 20px; height: 20px; }
-.form-success h3 { font-size: 17px; }
-.form-success p { color: var(--muted); font-size: 14.5px; margin-top: 4px; }
-.form-success button { margin-top: var(--s2); }
-
-.spinner {
-  width: 16px; height: 16px;
-  border: 2px solid color-mix(in oklab, var(--on-accent) 40%, transparent);
-  border-top-color: var(--on-accent);
-  border-radius: 50%;
-  animation: spin 700ms linear infinite;
-}
-@keyframes spin { to { transform: rotate(360deg); } }
+.contact-card h2 { font-size: clamp(1.6rem, 3vw, 2.25rem); letter-spacing: -0.02em; }
+.contact-card > p:not(.eyebrow):not(.contact-location) { color: var(--muted); margin-top: var(--s2); max-width: 48ch; }
+.contact-links { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s4); }
+.contact-links a { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
+.contact-location { color: var(--muted); font-size: 14px; margin-top: var(--s3); }
+.team-solo-links { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s3); }
+.team-solo-links .team-solo-link { margin-top: 0; }
+.cv-link { color: var(--accent-strong); }
+.service-list .check { color: var(--accent); flex: none; font-weight: 700; }
 
 /* ============ Footer ============ */
 .site-footer {
@@ -619,23 +551,6 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 .footer-social svg { width: 15px; height: 15px; }
 .footer-meta { color: var(--muted); font-size: 13px; }
 
-/* ============ Reveal motion ============ */
-.reveal { opacity: 0; transform: translateY(14px); }
-.reveal.in {
-  opacity: 1; transform: none;
-  transition: opacity 400ms var(--ease-out), transform 400ms var(--ease-out);
-}
-.reveal:nth-child(2) { transition-delay: 40ms; }
-.reveal:nth-child(3) { transition-delay: 80ms; }
-.reveal:nth-child(4) { transition-delay: 120ms; }
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; }
-  .reveal.in { transition: none; }
-  *, *::before, *::after { transition-duration: 1ms !important; animation-duration: 1ms !important; }
-}
-
 /* ============ Responsive: 1024 / 768 / 375 ============ */
 @media (max-width: 1023px) {
   .process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -643,7 +558,6 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 }
 @media (max-width: 860px) {
   .hero-grid { grid-template-columns: 1fr; gap: var(--s4); }
-  .contact-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 767px) {
   body { font-size: 16px; }
@@ -664,7 +578,6 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
   .burger { display: inline-flex; }
   .nav-actions .btn { display: none; }
   .services-grid { grid-template-columns: 1fr; }
-  .form-row { grid-template-columns: 1fr; }
   .exp-item { grid-template-columns: 1fr; gap: var(--s1); }
   .team-solo { grid-template-columns: 1fr; gap: var(--s2); }
 }

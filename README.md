@@ -1,36 +1,43 @@
-# Techdelivery — marketing site
+# Principal Engineering — marketing site
 
-Single-page bilingual (EN/ES) marketing site for [Techdelivery](https://www.linkedin.com/in/jarrieta/), a software consulting practice by Javier Arrieta.
+Single-page bilingual (EN/ES) marketing site for Principal Engineering, the principal software and systems architecture practice of Javier Arrieta.
 
-No build step, no dependencies: plain HTML, CSS and JavaScript.
+No build step and no runtime dependencies: plain HTML, CSS and JavaScript.
 
 ## Structure
 
 | File | Purpose |
 |---|---|
-| `index.html` | Page markup; all text uses `data-i18n` keys |
-| `styles.css` | All design tokens (colors, spacing, type) and layout |
-| `app.js` | Translations (EN/ES), dark mode, nav, contact form |
+| `index.html` | Page markup; all translatable text uses `data-i18n` keys |
+| `styles.css` | Design tokens and responsive layout |
+| `app.js` | EN/ES translations, navigation, and dark-mode behavior |
+| `theme.js` | Applies the saved theme before first paint |
+| `javier-arrieta-cv.pdf` | Downloadable CV |
+| `tests/` | Standard-library static regression tests |
 
 ## Preview locally
-
-Open `index.html` in a browser, or serve it:
 
 ```sh
 python3 -m http.server 8080
 ```
 
-## Editing
+Run the checks with:
 
-- **Text**: change the English or Spanish entry in the `I18N` object in `app.js`, and the matching default text in `index.html`.
-- **Colors / spacing**: edit the CSS variables at the top of `styles.css` (`:root` for light mode, `html[data-theme="dark"]` for dark mode).
+```sh
+python3 -m unittest discover -s tests -v
+node --check app.js
+node --check theme.js
+```
 
 ## Deployment
 
-Hosted on Javier's k3s cluster (k8s-titan, Flux GitOps) at **https://www.techdelivery.es**.
+Canonical site: **https://www.principaleng.eu/**.
 
-- `.github/workflows/publish.yml` builds this site into an nginx image and pushes it to `ghcr.io/techdelivery/techdelivery-site` on every push to `main`.
-- The cluster manifest (`apply/50-apps/techdelivery-site/` in k8s-titan) pins the image **by digest**; a deploy is a one-line digest bump in that repo.
-- To release: push here, read the digest from the workflow log, open the digest-bump PR in k8s-titan.
+The GitHub Actions workflow builds an nginx image and publishes it to `ghcr.io/principaleng/principaleng-site`. Deployment to the cluster is a separate, explicitly approved operation.
 
-Local container test: `docker build -t td . && docker run -p 8080:8080 td`.
+Local container test:
+
+```sh
+docker build -t pe .
+docker run -p 8080:8080 pe
+```

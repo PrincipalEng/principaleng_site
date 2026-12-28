@@ -1,7 +1,7 @@
 name: Publish image
 
 # Builds the static site into an nginx image and publishes it to GHCR.
-# The cluster (k8s-titan) pins the resulting image by digest.
+# Cluster deployment is a separate, explicitly approved operation; no cluster currently pins this image.
 on:
   push:
     branches: [main]
@@ -28,7 +28,7 @@ jobs:
       - uses: docker/metadata-action@v5
         id: meta
         with:
-          images: ghcr.io/techdelivery/techdelivery-site
+          images: ghcr.io/principaleng/principaleng-site
           tags: |
             type=sha,prefix=sha-
             type=raw,value=latest
@@ -45,4 +45,4 @@ jobs:
           provenance: false
 
       - name: Digest
-        run: echo "Cluster pins this image by digest -> ${{ steps.build.outputs.digest }}"
+        run: echo "Built image digest -> ${{ steps.build.outputs.digest }}"
