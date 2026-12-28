@@ -1,6 +1,6 @@
 # Principal Engineering Site Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** Migrate the static Techdelivery site into `principaleng_site` as a CV-aligned Principal Engineering site with simpler layout and copy, no contact form, and a downloadable CV.
 
@@ -38,7 +38,7 @@
 - Create: all runtime files copied from `/Users/javier/code/techdelivery_site` into `/Users/javier/code/principaleng_site`, excluding `.git`.
 - Create: `/Users/javier/code/principaleng_site/javier-arrieta-cv.pdf`.
 
-- [ ] **Step 1: Copy the source files without Git metadata**
+- [x] **Step 1: Copy the source files without Git metadata**
 
 Run under bash:
 
@@ -50,7 +50,7 @@ cp /Users/javier/code/techdelivery_site/.github/workflows/publish.yml /Users/jav
 cp /Users/javier/Downloads/2026-12_Javier_Arrieta_CV_principal-architect.pdf /Users/javier/code/principaleng_site/javier-arrieta-cv.pdf
 ```
 
-- [ ] **Step 2: Verify the copied baseline**
+- [x] **Step 2: Verify the copied baseline**
 
 Run:
 
@@ -62,7 +62,7 @@ test -f /Users/javier/code/principaleng_site/javier-arrieta-cv.pdf
 
 Expected: all commands exit 0; no source Git metadata was copied.
 
-- [ ] **Step 3: Commit the baseline**
+- [x] **Step 3: Commit the baseline**
 
 ```bash
 git -C /Users/javier/code/principaleng_site add .
@@ -82,7 +82,7 @@ git -C /Users/javier/code/principaleng_site commit -m "chore: migrate static sit
 - Consumes: the copied baseline files and `javier-arrieta-cv.pdf`.
 - Produces: the final semantic section IDs and the relative CV download URL used by later tasks.
 
-- [ ] **Step 1: Write the failing HTML tests**
+- [x] **Step 1: Write the failing HTML tests**
 
 ```python
 from pathlib import Path
@@ -116,7 +116,7 @@ if __name__ == "__main__":
     unittest.main()
 ```
 
-- [ ] **Step 2: Run the tests and confirm they fail**
+- [x] **Step 2: Run the tests and confirm they fail**
 
 From `/Users/javier/code/principaleng_site`:
 
@@ -126,11 +126,11 @@ python3 -m unittest tests.test_html -v
 
 Expected: FAIL because the copied page still contains the old page and form.
 
-- [ ] **Step 3: Replace `index.html` with Appendix A**
+- [x] **Step 3: Replace `index.html` with Appendix A**
 
 Use the complete document in Appendix A; do not retain the old contact form or old navigation labels.
 
-- [ ] **Step 4: Run the HTML tests**
+- [x] **Step 4: Run the HTML tests**
 
 ```bash
 python3 -m unittest tests.test_html -v
@@ -138,7 +138,7 @@ python3 -m unittest tests.test_html -v
 
 Expected: PASS.
 
-- [ ] **Step 5: Commit the page and tests**
+- [x] **Step 5: Commit the page and tests**
 
 ```bash
 git -C /Users/javier/code/principaleng_site add index.html tests/__init__.py tests/test_html.py
@@ -158,7 +158,7 @@ git -C /Users/javier/code/principaleng_site commit -m "feat: rebuild Principal E
 - Consumes: every `data-i18n` and `data-i18n-aria` key in Appendix A.
 - Produces: the complete EN/ES dictionary, `pe-lang` storage key, and `pe-theme` storage key.
 
-- [ ] **Step 1: Write the failing translation tests**
+- [x] **Step 1: Write the failing translation tests**
 
 ```python
 from pathlib import Path
@@ -194,7 +194,7 @@ if __name__ == "__main__":
     unittest.main()
 ```
 
-- [ ] **Step 2: Run the tests and confirm they fail**
+- [x] **Step 2: Run the tests and confirm they fail**
 
 ```bash
 python3 -m unittest tests.test_i18n -v
@@ -202,11 +202,11 @@ python3 -m unittest tests.test_i18n -v
 
 Expected: FAIL because the old JavaScript does not contain the new dictionary or keys.
 
-- [ ] **Step 3: Replace `app.js` with Appendix B and update `theme.js`**
+- [x] **Step 3: Replace `app.js` with Appendix B and update `theme.js`**
 
 In `theme.js`, replace `localStorage.getItem("td-theme")` with `localStorage.getItem("pe-theme")`.
 
-- [ ] **Step 4: Run translation and syntax checks**
+- [x] **Step 4: Run translation and syntax checks**
 
 ```bash
 python3 -m unittest tests.test_i18n -v
@@ -216,7 +216,7 @@ node --check theme.js
 
 Expected: all commands pass; if Node.js is unavailable, report that syntax check as not run rather than installing it.
 
-- [ ] **Step 5: Commit the JavaScript and tests**
+- [x] **Step 5: Commit the JavaScript and tests**
 
 ```bash
 git -C /Users/javier/code/principaleng_site add app.js theme.js tests/test_i18n.py
@@ -235,7 +235,7 @@ git -C /Users/javier/code/principaleng_site commit -m "feat: add Principal Engin
 **Interfaces:**
 - Produces: canonical URLs, `form-action 'self'`, the Principal Engineering image name, and valid PNG fallbacks.
 
-- [ ] **Step 1: Write the failing configuration tests**
+- [x] **Step 1: Write the failing configuration tests**
 
 ```python
 from pathlib import Path
@@ -270,7 +270,7 @@ if __name__ == "__main__":
     unittest.main()
 ```
 
-- [ ] **Step 2: Run the tests and confirm they fail**
+- [x] **Step 2: Run the tests and confirm they fail**
 
 ```bash
 python3 -m unittest tests.test_config -v
@@ -278,7 +278,7 @@ python3 -m unittest tests.test_config -v
 
 Expected: FAIL because the copied configuration and assets still contain the old identity.
 
-- [ ] **Step 3: Apply the exact configuration changes**
+- [x] **Step 3: Apply the exact configuration changes**
 
 Replace `security-headers.conf` with the complete file:
 
@@ -393,7 +393,7 @@ Replace `favicon.svg` with:
 
 The PNG fallbacks from Appendix D are intentionally simplified full-bleed square glyphs; exact visual parity with the rounded SVG mark is not required and is accepted as-is.
 
-- [ ] **Step 4: Generate and verify the PNG icons**
+- [x] **Step 4: Generate and verify the PNG icons**
 
 Create `scripts/generate_icons.py` using Appendix D, then run:
 
@@ -404,7 +404,7 @@ python3 -m unittest tests.test_config -v
 
 Expected: PASS and four valid PNG files.
 
-- [ ] **Step 5: Commit the configuration and assets**
+- [x] **Step 5: Commit the configuration and assets**
 
 ```bash
 git -C /Users/javier/code/principaleng_site add styles.css security-headers.conf robots.txt sitemap.xml README.md Dockerfile .github/workflows/publish.yml favicon.svg favicon-32.png apple-touch-icon.png icon-192.png icon-512.png scripts/generate_icons.py tests/test_config.py
@@ -415,7 +415,7 @@ git -C /Users/javier/code/principaleng_site commit -m "chore: complete Principal
 
 ### Task 5: Run the complete offline verification
 
-- [ ] **Step 1: Run all static tests**
+- [x] **Step 1: Run all static tests**
 
 From `/Users/javier/code/principaleng_site`:
 
@@ -428,7 +428,7 @@ git diff --check
 
 Expected: all available commands pass. If Node.js is unavailable, record that limitation.
 
-- [ ] **Step 2: Check the rendered site locally**
+- [x] **Step 2: Check the rendered site locally**
 
 ```bash
 python3 -m http.server 8080 --directory /Users/javier/code/principaleng_site
@@ -436,7 +436,7 @@ python3 -m http.server 8080 --directory /Users/javier/code/principaleng_site
 
 In a browser, check desktop and mobile widths, EN/ES switching, dark mode, mobile menu, all anchor links, `mailto:info@principaleng.eu`, LinkedIn, and the CV download. Stop the server afterward.
 
-- [ ] **Step 3: Check for leftover runtime references**
+- [x] **Step 3: Check for leftover runtime references**
 
 ```bash
 grep -RniE 'techdelivery|contact-form|form-wrap|form-success|submitForm|MAILTO' /Users/javier/code/principaleng_site --exclude-dir=.git --exclude-dir=docs --exclude-dir=tests || true
@@ -444,7 +444,7 @@ grep -RniE 'techdelivery|contact-form|form-wrap|form-success|submitForm|MAILTO' 
 
 Expected: no output.
 
-- [ ] **Step 4: Build the image if Docker is available**
+- [x] **Step 4: Build the image if Docker is available**
 
 ```bash
 docker build -t pe /Users/javier/code/principaleng_site
@@ -452,7 +452,7 @@ docker build -t pe /Users/javier/code/principaleng_site
 
 Expected: successful build when Docker is installed; otherwise report that the build was not run.
 
-- [ ] **Step 5: Review and commit any remaining changes**
+- [x] **Step 5: Review and commit any remaining changes**
 
 Run under bash:
 
