@@ -30,8 +30,9 @@ class ConfigTests(unittest.TestCase):
 
     def test_publish_builds_amd64_and_arm64(self):
         workflow = (ROOT / ".github/workflows/publish.yml").read_text(encoding="utf-8")
-        self.assertIn("docker/setup-qemu-action@v3", workflow)
         self.assertIn("platforms: linux/amd64,linux/arm64", workflow)
+        # The Dockerfile is COPY-only, so buildx needs no emulation.
+        self.assertNotIn("setup-qemu-action", workflow)
 
     def test_publish_uses_release_version_and_latest_tags(self):
         workflow = (ROOT / ".github/workflows/publish.yml").read_text(encoding="utf-8")
