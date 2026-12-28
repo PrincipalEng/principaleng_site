@@ -33,7 +33,7 @@ node --check theme.js
 
 Canonical site: **https://www.principaleng.eu/**.
 
-The GitHub Actions workflow builds an nginx image and publishes it to `ghcr.io/principaleng/principaleng-site`. Deployment to the cluster is a separate, explicitly approved operation.
+Publishing a GitHub Release with a `vX.Y.Z` tag (for example, `v1.2.3`) publishes a multi-architecture (`linux/amd64` and `linux/arm64`) image to `ghcr.io/principaleng/principaleng-site` with both the `1.2.3` and `latest` tags. Other tag formats are rejected. Deployment to the cluster is a separate, explicitly approved operation.
 
 Local container test:
 
