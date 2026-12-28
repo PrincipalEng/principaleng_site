@@ -428,13 +428,15 @@ git diff --check
 
 Expected: all available commands pass. If Node.js is unavailable, record that limitation.
 
-- [ ] **Step 2: Check the rendered site locally**
+- [x] **Step 2: Check the rendered site locally**
 
 ```bash
 python3 -m http.server 8080 --directory /Users/javier/code/principaleng_site
 ```
 
 In a browser, check desktop and mobile widths, EN/ES switching, dark mode, mobile menu, all anchor links, `mailto:info@principaleng.eu`, LinkedIn, and the CV download. Stop the server afterward.
+
+Verified with headless Chrome at desktop and mobile widths, including EN/ES labels, theme toggle, mobile menu and resize behavior, anchor/email/LinkedIn links, CV response, a fresh mobile load, and reduced-motion computed styles.
 
 - [x] **Step 3: Check for leftover runtime references**
 
@@ -498,7 +500,7 @@ Expected: a clean working tree; if verification produced no changes, no commit i
         </svg>
         <span>Principal Engineering</span>
       </a>
-      <nav aria-label="Main navigation">
+      <nav aria-label="Main navigation" data-i18n-aria="nav.mainLabel">
         <ul class="nav-links" id="nav-links">
           <li><a href="#services" data-i18n="nav.services">Services</a></li>
           <li><a href="#experience" data-i18n="nav.experience">Experience</a></li>
@@ -547,9 +549,9 @@ Expected: a clean working tree; if verification produced no changes, no commit i
           <div class="hero-panel" role="img" data-i18n-aria="panel.aria" aria-label="Credentials: 25+ years of experience, 500 TB/day ingestion, and 90+ regions">
             <div class="panel-head"><span class="panel-title">principal-engineering</span><span class="panel-week" data-i18n="panel.week">credentials</span></div>
             <ul class="panel-rows">
-              <li><span class="panel-task">25+ years</span><span class="pill pill-ok" data-i18n="panel.experience">experience</span></li>
-              <li><span class="panel-task">500 TB/day</span><span class="pill pill-ok" data-i18n="panel.ingestion">ingestion</span></li>
-              <li><span class="panel-task">90+ regions</span><span class="pill pill-merged" data-i18n="panel.regions">global reach</span></li>
+              <li><span class="panel-task" data-i18n="panel.years">25+ years</span><span class="pill pill-ok" data-i18n="panel.experience">experience</span></li>
+              <li><span class="panel-task" data-i18n="panel.tbday">500 TB/day</span><span class="pill pill-ok" data-i18n="panel.ingestion">ingestion</span></li>
+              <li><span class="panel-task" data-i18n="panel.regionsCount">90+ regions</span><span class="pill pill-merged" data-i18n="panel.regions">global reach</span></li>
               <li><span class="panel-task">Oracle</span><span class="pill pill-review" data-i18n="panel.currentRole">current role</span></li>
             </ul>
             <div class="panel-foot"><span class="panel-foot-item">Kafka</span><span class="panel-foot-item">Kubernetes</span><span class="panel-foot-item">Scala</span></div>
@@ -596,7 +598,7 @@ Expected: a clean working tree; if verification produced no changes, no commit i
     </section>
     <section class="section" id="contact"><div class="container"><div class="contact-card"><p class="eyebrow" data-i18n="contact.eyebrow">Get in touch</p><h2 data-i18n="contact.title">Tell me about your platform.</h2><p data-i18n="contact.sub">Email me directly to discuss architecture, delivery, or technical leadership.</p><div class="contact-links"><a href="mailto:info@principaleng.eu">info@principaleng.eu</a><a href="https://www.linkedin.com/in/jarrieta/" target="_blank" rel="noopener" data-i18n="contact.linkedin">LinkedIn</a></div><p class="contact-location" data-i18n="contact.location">Remote · IE / UK / EU</p></div></div></section>
   </main>
-  <footer class="site-footer"><div class="container footer-inner"><a class="brand" href="#top" data-i18n-aria="brand.home" aria-label="Principal Engineering — home"><span>Principal Engineering</span></a><nav class="footer-links" aria-label="Footer"><a href="#services" data-i18n="nav.services">Services</a><a href="#experience" data-i18n="nav.experience">Experience</a><a href="#about" data-i18n="nav.about">About</a><a href="#contact" data-i18n="nav.contact">Get in touch</a></nav><p class="footer-meta" data-i18n="footer.rights">© 2026 Principal Engineering. All rights reserved.</p></div></footer>
+  <footer class="site-footer"><div class="container footer-inner"><a class="brand" href="#top" data-i18n-aria="brand.home" aria-label="Principal Engineering — home"><span>Principal Engineering</span></a><nav class="footer-links" aria-label="Footer" data-i18n-aria="nav.footerLabel"><a href="#services" data-i18n="nav.services">Services</a><a href="#experience" data-i18n="nav.experience">Experience</a><a href="#about" data-i18n="nav.about">About</a><a href="#contact" data-i18n="nav.contact">Get in touch</a></nav><p class="footer-meta" data-i18n="footer.rights">© 2026 Principal Engineering. All rights reserved.</p></div></footer>
   <script src="app.js"></script>
 </body>
 </html>
@@ -619,6 +621,8 @@ Expected: a clean working tree; if verification produced no changes, no commit i
       "nav.about": "About",
       "nav.contact": "Get in touch",
       "nav.cta": "Get in touch",
+      "nav.mainLabel": "Main navigation",
+      "nav.footerLabel": "Footer",
       "theme.toDark": "Switch to dark mode",
       "theme.toLight": "Switch to light mode",
       "social.linkedin": "LinkedIn profile",
@@ -635,6 +639,9 @@ Expected: a clean working tree; if verification produced no changes, no commit i
       "hero.p3": "Technical leadership",
       "panel.aria": "Credentials: 25+ years of experience, 500 TB/day ingestion, and 90+ regions",
       "panel.week": "credentials",
+      "panel.years": "25+ years",
+      "panel.tbday": "500 TB/day",
+      "panel.regionsCount": "90+ regions",
       "panel.experience": "experience",
       "panel.ingestion": "ingestion",
       "panel.regions": "global reach",
@@ -712,6 +719,8 @@ Expected: a clean working tree; if verification produced no changes, no commit i
       "nav.about": "Sobre mí",
       "nav.contact": "Contacto",
       "nav.cta": "Hablemos",
+      "nav.mainLabel": "Navegación principal",
+      "nav.footerLabel": "Pie de página",
       "theme.toDark": "Cambiar a modo oscuro",
       "theme.toLight": "Cambiar a modo claro",
       "social.linkedin": "Perfil de LinkedIn",
@@ -728,6 +737,9 @@ Expected: a clean working tree; if verification produced no changes, no commit i
       "hero.p3": "Liderazgo técnico",
       "panel.aria": "Credenciales: más de 25 años de experiencia, ingesta de 500 TB/día y 90+ regiones",
       "panel.week": "credenciales",
+      "panel.years": "25+ años",
+      "panel.tbday": "500 TB/día",
+      "panel.regionsCount": "90+ regiones",
       "panel.experience": "experiencia",
       "panel.ingestion": "ingesta",
       "panel.regions": "alcance global",
@@ -886,6 +898,8 @@ Expected: a clean working tree; if verification produced no changes, no commit i
     if (!window.matchMedia("(max-width: 767px)").matches) {
       navLinks.hidden = false;
       burger.setAttribute("aria-expanded", "false");
+      burger.setAttribute("data-i18n-aria", "menu.open");
+      burger.setAttribute("aria-label", t("menu.open"));
     } else if (burger.getAttribute("aria-expanded") === "false") {
       navLinks.hidden = true;
     }

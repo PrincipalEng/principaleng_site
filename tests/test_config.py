@@ -42,5 +42,12 @@ class ConfigTests(unittest.TestCase):
         self.assertIn("@media (prefers-reduced-motion: reduce)", css)
         self.assertIn("scroll-behavior: auto", css)
 
+    def test_reduced_motion_disables_transitions_and_animations(self):
+        css = (ROOT / "styles.css").read_text(encoding="utf-8")
+        reduced_motion = css.split("@media (prefers-reduced-motion: reduce)", 1)[1].split("\n}", 1)[0]
+        self.assertIn("*, *::before, *::after", reduced_motion)
+        self.assertIn("transition-duration: 1ms !important", reduced_motion)
+        self.assertIn("animation-duration: 1ms !important", reduced_motion)
+
 if __name__ == "__main__":
     unittest.main()
