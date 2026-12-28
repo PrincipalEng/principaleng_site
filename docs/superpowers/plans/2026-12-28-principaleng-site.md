@@ -230,7 +230,7 @@ git -C /Users/javier/code/principaleng_site commit -m "feat: add Principal Engin
 **Files:**
 - Create: `/Users/javier/code/principaleng_site/tests/test_config.py`.
 - Create: `/Users/javier/code/principaleng_site/scripts/generate_icons.py` using Appendix D.
-- Modify: `styles.css`, `security-headers.conf`, `robots.txt`, `sitemap.xml`, `README.md`, `.github/workflows/publish.yml`, `favicon.svg`, and the four PNG icons.
+- Modify: `styles.css`, `security-headers.conf`, `robots.txt`, `sitemap.xml`, `README.md`, `Dockerfile`, `.github/workflows/publish.yml`, `favicon.svg`, and the four PNG icons.
 
 **Interfaces:**
 - Produces: canonical URLs, `form-action 'self'`, the Principal Engineering image name, and valid PNG fallbacks.
@@ -324,6 +324,13 @@ In `.github/workflows/publish.yml`, replace the image value with:
 images: ghcr.io/principaleng/principaleng-site
 ```
 
+Then replace the two stale deployment comments so they no longer describe the old site's cluster wiring:
+
+- Header comment: replace `# The cluster (k8s-titan) pins the resulting image by digest.` with `# Cluster deployment is a separate, explicitly approved operation; no cluster currently pins this image.`
+- Digest step: replace `run: echo "Cluster pins this image by digest -> ${{ steps.build.outputs.digest }}"` with `run: echo "Built image digest -> ${{ steps.build.outputs.digest }}"`
+
+In `Dockerfile`, replace the header comment `# Same shape as the cluster's other static hosts (vert-sh, bentopdf).` with `# Standalone marketing site; cluster deployment is a separate, explicitly approved operation.`
+
 Replace `README.md` with:
 
 ````markdown
@@ -372,7 +379,7 @@ docker run -p 8080:8080 pe
 ```
 ````
 
-In `styles.css`, change the header comment to `Principal Engineering — Modern Minimal design system`, remove the dark-mode `.form-success` rule, replace the entire Contact section (from `/* ============ Contact ============ */` up to the Footer comment) with Appendix C, remove the Reveal motion section, and remove the `.contact-grid` and `.form-row` responsive rules.
+In `styles.css`, change the header comment to `Principal Engineering — Modern Minimal design system`, remove the dark-mode `.form-success` rule, replace the entire Contact section (from `/* ============ Contact ============ */` up to the Footer comment) with Appendix C, remove the Reveal motion section, remove the `.contact-grid` and `.form-row` responsive rules, and remove the `.service-list svg` rule (the new markup uses the `span.check` glyph styled in Appendix C, so the SVG rule is dead CSS).
 
 Replace `favicon.svg` with:
 
@@ -383,6 +390,8 @@ Replace `favicon.svg` with:
   <text x="32" y="41" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#ffffff">PE</text>
 </svg>
 ```
+
+The PNG fallbacks from Appendix D are intentionally simplified full-bleed square glyphs; exact visual parity with the rounded SVG mark is not required and is accepted as-is.
 
 - [ ] **Step 4: Generate and verify the PNG icons**
 
@@ -398,7 +407,7 @@ Expected: PASS and four valid PNG files.
 - [ ] **Step 5: Commit the configuration and assets**
 
 ```bash
-git -C /Users/javier/code/principaleng_site add styles.css security-headers.conf robots.txt sitemap.xml README.md .github/workflows/publish.yml favicon.svg favicon-32.png apple-touch-icon.png icon-192.png icon-512.png scripts/generate_icons.py tests/test_config.py
+git -C /Users/javier/code/principaleng_site add styles.css security-headers.conf robots.txt sitemap.xml README.md Dockerfile .github/workflows/publish.yml favicon.svg favicon-32.png apple-touch-icon.png icon-192.png icon-512.png scripts/generate_icons.py tests/test_config.py
 git -C /Users/javier/code/principaleng_site commit -m "chore: complete Principal Engineering site identity"
 ```
 

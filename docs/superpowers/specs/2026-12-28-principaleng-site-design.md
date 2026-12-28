@@ -5,12 +5,12 @@
 
 ## Goal
 
-Migrate the existing bilingual Techdelivery marketing site into the empty `../principaleng_site` repository as **Principal Engineering**, simplify its layout and phrasing, align the content with Javier Arrieta's CV, and remove the contact form.
+Migrate the existing bilingual Techdelivery marketing site into the `../principaleng_site` repository as **Principal Engineering**, simplify its layout and phrasing, align the content with Javier Arrieta's CV, and remove the contact form.
 
 ## Source and migration
 
 - Source: `/Users/javier/code/techdelivery_site`, a clean static HTML/CSS/JavaScript repository.
-- Destination: `/Users/javier/code/principaleng_site`, currently empty with no commits.
+- Destination: `/Users/javier/code/principaleng_site`; at plan time it holds only the approved design and plan documents, has no commits beyond those, and has no usable remote.
 - Copy the source working files, excluding `.git`, into the destination.
 - Leave the source repository unchanged.
 - Because the destination has no `origin/main`, use the approved empty destination directory directly rather than creating a worktree from a nonexistent base.
