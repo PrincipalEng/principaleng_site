@@ -3,7 +3,7 @@
    strict: script-src 'self' with no unsafe-inline exception. */
 (function () {
   var t = null;
-  try { t = localStorage.getItem("td-theme"); } catch (e) { /* ignore */ }
+  try { t = localStorage.getItem("pe-theme"); } catch (e) { /* ignore */ }
   if (t !== "dark" && t !== "light") {
     t = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
   }
